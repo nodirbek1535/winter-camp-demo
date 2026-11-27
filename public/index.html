@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Учебный прототип защищённого читального зала Валленродского собрания">
+  <title data-i18n="page_title">Валленродское собрание · Цифровой читальный зал</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/shelf.css">
+  <link rel="stylesheet" href="/trace.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip_content">К содержанию</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="identity" href="/" data-i18n-aria-label="identity_label" aria-label="Читальный зал Валленродского собрания">
+        <span class="identity-mark" aria-hidden="true">
+          <svg viewBox="0 0 44 44" fill="none" focusable="false">
+            <path d="M8 13c5-3 9-3 14 1 5-4 9-4 14-1v18c-5-2-10-2-14 1-4-3-9-3-14-1zM22 14v18M12 17c2.4-.6 4.9-.4 7 1m-7 4c2.4-.6 4.9-.4 7 1m6-5c2.1-1.4 4.6-1.6 7-1m-7 6c2.1-1.4 4.6-1.6 7-1" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span><strong data-i18n="collection_name">Валленродское собрание</strong><small data-i18n="reading_room">Цифровой читальный зал</small></span>
+      </a>
+      <div class="account-controls">
+        <label class="account-picker" for="account-select">
+          <span data-i18n="profile_label">Демо-профиль</span>
+          <select id="account-select"><option value="" data-i18n="profiles_loading">Загрузка профилей…</option></select>
+        </label>
+        <label class="language-picker" for="language-select">
+          <span class="sr-only" data-i18n="language_label">Язык интерфейса</span>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="3.25" ry="8"/><path d="M4 12h16"/></svg>
+          <select id="language-select"><option value="ru" lang="ru">Русский</option><option value="en" lang="en">English</option><option value="uz" lang="uz">O‘zbekcha</option></select>
+        </label>
+        <span class="account-status" id="account-status" aria-live="polite"></span>
+        <button class="btn btn-quiet" type="button" id="logout" data-i18n="logout" hidden>Выйти</button>
+      </div>
+    </div>
+  </header>
+  <div class="nav-bar">
+    <div class="shell nav-inner">
+      <nav class="site-nav" aria-label="Разделы читального зала" data-i18n-aria-label="nav_label">
+        <button type="button" data-tab="catalog" data-i18n="nav_catalog" aria-current="page">Каталог</button>
+        <button type="button" data-tab="reader" data-i18n="nav_reader" hidden>Документ</button>
+        <button type="button" data-tab="documents" data-admin data-i18n="doc_admin_tab" hidden>Документы</button>
+        <button type="button" data-tab="incident" data-admin data-i18n="nav_trace" hidden>Поиск по метке</button>
+        <button type="button" data-tab="audit" data-admin data-i18n="nav_audit" hidden>Журнал</button>
+        <button type="button" data-tab="integrity" data-admin data-i18n="nav_integrity" hidden>Целостность</button>
+      </nav>
+      <span class="environment"><span aria-hidden="true"></span><span data-i18n="demo_site">Учебный стенд</span></span>
+    </div>
+  </div>
+  <main id="main" class="shell main">
+    <div id="app-status" class="app-notice" role="status" aria-live="polite"></div>
+
+    <section data-panel="catalog" aria-labelledby="catalog-heading">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span><span data-i18n="reading_room">Цифровой читальный зал</span></p>
+          <h1 data-i18n="collection_name">Валленродское собрание</h1>
+          <p class="hero-lede" data-i18n="hero_lede">Старинные карты, книги и рукописи. Откройте каталог, чтобы познакомиться с коллекцией.</p>
+          <a class="hero-action" href="#catalog-heading">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M3 5.5c3.2-1.4 6.6-.7 9 1.5 2.4-2.2 5.8-2.9 9-1.5v13c-3.2-1.4-6.6-.7-9 1.5-2.4-2.2-5.8-2.9-9-1.5zM12 7v13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span data-i18n="catalog_action">Открыть каталог</span>
+          </a>
+        </div>
+        <figure class="hero-art"><img src="/archive-hero.jpg" width="1400" height="1050" alt="Старинная книга в библиотеке" data-i18n-alt="hero_alt" fetchpriority="high"></figure>
+      </div>
+
+      <div class="section-heading catalog-heading">
+        <div><p class="eyebrow ink-eyebrow" data-i18n="collection_intro">Электронная коллекция</p><h2 id="catalog-heading" data-i18n="catalog_heading">Каталог изданий</h2></div>
+        <div class="catalog-tools">
+          <label class="catalog-search" for="catalog-search">
+            <span class="sr-only" data-i18n="catalog_search">Поиск по каталогу</span>
+            <svg viewBox="0 0 22 22" fill="none" aria-hidden="true"><circle cx="9.5" cy="9.5" r="5.5" stroke="currentColor" stroke-width="1.7"/><path d="m14 14 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <input id="catalog-search" type="search" placeholder="Название или автор" data-i18n-placeholder="catalog_placeholder" autocomplete="off">
+          </label>
+          <label class="catalog-sort" for="catalog-sort">
+            <span class="sr-only" data-i18n="catalog_sort">Сортировка каталога</span>
+            <select id="catalog-sort">
+              <option value="default" data-i18n="catalog_sort_default">По умолчанию</option>
+              <option value="title" data-i18n="catalog_sort_title">По названию</option>
+              <option value="year" data-i18n="catalog_sort_year">По году</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="catalog-shelf-layout" role="region" aria-label="Книжная полка" data-i18n-aria-label="catalog_shelf">
+        <div class="catalog-shelf-content">
+          <div class="shelf-caption">
+            <output class="catalog-count" id="catalog-count" aria-live="polite"></output>
+            <p data-i18n="shelfHint">Выберите корешок, чтобы посмотреть книгу.</p>
+          </div>
+          <div class="catalog-list shelf-catalog" id="catalog-list"><p class="loading" role="status" data-i18n="catalog_loading">Загрузка каталога…</p></div>
+        </div>
+        <aside class="shelf-details" id="catalog-selection" tabindex="-1" hidden></aside>
+      </div>
+    </section>
+
+    <section data-panel="reader" class="work-panel" aria-labelledby="reader-title" hidden>
+      <div class="section-heading">
+        <div><p class="eyebrow ink-eyebrow" data-i18n="reader_label">Читальный зал</p><h1 id="reader-title">Просмотр документа</h1></div>
+        <a class="btn btn-primary" id="reader-download" data-i18n="reader_download" hidden>Скачать копию</a>
+      </div>
+      <div class="reader-meta"><div id="reader-status" aria-live="polite"></div><div id="reader-guide"></div></div>
+      <div id="reader-page-controls" class="page-controls" role="group" aria-label="Страницы документа" data-i18n-aria-label="pageNavigation" hidden>
+        <button id="reader-page-prev" class="btn btn-secondary" type="button" data-i18n="pagePrevious">Назад</button>
+        <output id="reader-page-count" class="page-controls__status" aria-live="polite"></output>
+        <button id="reader-page-next" class="btn btn-secondary" type="button" data-i18n="pageNext">Вперёд</button>
+      </div>
+      <div id="reader-content" class="reader-content" aria-live="polite"></div>
+    </section>
+
+    <section data-panel="documents" data-admin class="work-panel" aria-labelledby="documents-heading" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow ink-eyebrow" data-i18n="admin_label">Кабинет администратора</p>
+          <h1 id="documents-heading" data-i18n="doc_admin_title">Добавить документ</h1>
+          <p class="section-intro" data-i18n="doc_admin_intro">Заполните карточку и выберите уровень доступа к файлу.</p>
+        </div>
+        <span class="role-badge" data-i18n="admin_role">Администратор</span>
+      </div>
+      <form id="document-form" class="document-form" method="post" enctype="multipart/form-data">
+        <div class="document-fields">
+          <div class="document-field">
+            <label for="document-title" data-i18n="doc_title_label">Название</label>
+            <input id="document-title" name="title" type="text" maxlength="110" required>
+          </div>
+          <div class="document-field">
+            <label for="document-author" data-i18n="doc_author_label">Автор</label>
+            <input id="document-author" name="author" type="text" maxlength="100">
+          </div>
+          <div class="document-field document-field--wide">
+            <label for="document-description" data-i18n="doc_description_label">Описание</label>
+            <textarea id="document-description" name="description" rows="3" maxlength="360"></textarea>
+          </div>
+          <div class="document-field document-field--wide">
+            <label for="document-classification" data-i18n="doc_classification_label">Уровень доступа</label>
+            <select id="document-classification" name="classification" aria-describedby="document-classification-help" required>
+              <option value="" data-i18n="doc_choose_classification" selected disabled>Выберите уровень доступа</option>
+              <option value="public" data-i18n="doc_public">Открытый</option>
+              <option value="confidential" data-i18n="doc_confidential">Конфиденциальный</option>
+              <option value="secret" data-i18n="doc_secret">Строго конфиденциальный</option>
+            </select>
+            <p class="field-note" id="document-classification-help">Уровень определяет, кто увидит документ и как сможет его открыть.</p>
+          </div>
+        </div>
+        <div class="document-file-area">
+          <div class="upload-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" focusable="false"><path d="M12 16V3m-4 4 4-4 4 4M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <label for="document-file" data-i18n="doc_file_label">Файл документа</label>
+          <p class="field-note" id="document-file-limits" data-i18n="doc_file_hint">PDF, PNG, JPEG или WebP. До 12 МБ и 12 страниц.</p>
+          <input id="document-file" name="file" type="file" accept="application/pdf,image/png,image/jpeg,image/webp,.pdf,.png,.jpg,.jpeg,.webp" aria-describedby="document-file-limits" required>
+        </div>
+        <div class="document-actions">
+          <button class="btn btn-primary" id="document-submit" type="submit" data-i18n="doc_submit">Добавить в каталог</button>
+          <div class="result document-result" id="document-result" aria-live="polite"></div>
+        </div>
+      </form>
+    </section>
+
+    <section data-panel="incident" data-admin class="work-panel" aria-labelledby="incident-heading" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow ink-eyebrow" data-i18n="admin_label">Кабинет администратора</p>
+          <h1 id="incident-heading" data-i18n="nav_trace">Поиск по метке</h1>
+          <p class="section-intro" data-i18n="trace_intro">Найдите, кому была выдана копия, по коду на фотографии экрана.</p>
+        </div>
+        <span class="role-badge" data-i18n="admin_role">Администратор</span>
+      </div>
+      <div id="trace-result" class="trace-result" aria-live="polite" tabindex="-1" hidden></div>
+      <div class="incident-grid">
+        <div class="admin-card">
+          <div class="admin-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7a2 2 0 0 1 2-2h3l1-2h4l1 2h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5"/></svg></div>
+          <h2 data-i18n="trace_photo_title">По фотографии</h2>
+          <p data-i18n="trace_photo_hint">Загрузите снимок, на котором виден водяной знак.</p>
+          <form id="photo-form">
+            <label for="photo-file" data-i18n="trace_photo_label">Фотография документа</label>
+            <input type="file" name="photo" id="photo-file" accept="image/png,image/jpeg,image/webp" required>
+            <button class="btn btn-primary" type="submit" data-i18n="trace_photo_submit">Распознать код</button>
+          </form>
+          <div class="sample-actions"><button class="btn btn-secondary" id="photo-try-sample" type="button" data-i18n="trace_try_sample">Проверить на образце</button>
+          <a class="sample-link" id="photo-sample" href="/api/admin/sample" data-i18n="trace_download_sample" download>Скачать тестовый снимок</a></div>
+          <div id="photo-result" class="result" aria-live="polite"></div>
+        </div>
+        <div class="admin-card">
+          <div class="admin-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m9 3-2 18M17 3l-2 18M4 9h17M3 15h17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+          <h2 data-i18n="trace_code_title">По коду</h2>
+          <p data-i18n="trace_code_hint">Введите метку вручную, если она читается на снимке.</p>
+          <form id="trace-form">
+            <label for="trace-code" data-i18n="trace_code_label">Код выданной копии</label>
+            <input type="text" name="code" id="trace-code" placeholder="VC-483216" autocapitalize="characters" spellcheck="false" autocomplete="off" required>
+            <button class="btn btn-primary" type="submit" data-i18n="trace_code_submit">Найти выдачу</button>
+          </form>
+        </div>
+      </div>
+      <p class="annotation" data-i18n="trace_annotation">Метка связывает снимок с записью о выдаче. Для установления распространителя нужны дополнительные сведения.</p>
+    </section>
+
+    <section data-panel="audit" data-admin class="work-panel" aria-labelledby="audit-heading" hidden>
+      <div class="section-heading">
+        <div><p class="eyebrow ink-eyebrow" data-i18n="admin_label">Кабинет администратора</p><h1 id="audit-heading" data-i18n="audit_title">Журнал доступа</h1><p class="section-intro" data-i18n="audit_intro">Выдача копий, отказы в доступе и изменения прав.</p></div>
+        <button id="audit-refresh" type="button" class="btn btn-secondary" data-i18n="audit_refresh">Обновить журнал</button>
+      </div>
+      <div id="audit-stats" class="audit-stats" aria-live="polite"></div>
+      <div id="audit-events" class="audit-events" aria-live="polite"></div>
+    </section>
+
+    <section data-panel="integrity" data-admin class="work-panel" aria-labelledby="integrity-heading" hidden>
+      <div class="section-heading">
+        <div><p class="eyebrow ink-eyebrow" data-i18n="admin_label">Кабинет администратора</p><h1 id="integrity-heading" data-i18n="integrity_title">Целостность фонда</h1><p class="section-intro" data-i18n="integrity_intro">Сравните SHA-256 файлов, имитируйте изменение и восстановите копию.</p></div>
+        <button id="integrity-refresh" type="button" class="btn btn-secondary" data-i18n="integrity_refresh">Проверить файлы</button>
+      </div>
+      <div id="integrity-list" class="integrity-list" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="shell footer-inner"><span data-i18n="collection_name">Валленродское собрание</span><span data-i18n="demo_footnote">Учебный прототип с демонстрационными документами</span></div></footer>
+</body>
+</html>
